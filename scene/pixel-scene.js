@@ -14,7 +14,7 @@
   precision highp float; precision highp sampler2D;
   out vec4 O;
   uniform sampler2D uImg,uPpl,uMsk; uniform vec2 uRes,uSize; uniform vec3 uCam; uniform vec4 uP; uniform float uPc[12]; uniform float uOrd[12]; uniform int uPcN;
-  uniform float uEdge; uniform vec3 uEdgeC; uniform float uT,uNight,uPeople,uBlur,uMist,uDawn,uFlies,uSeat,uGrain,uSat; uniform vec2 uFocus,uSeatPos; uniform vec3 uAmb;
+  uniform float uEdge,uHop; uniform vec3 uEdgeC; uniform float uT,uNight,uPeople,uBlur,uMist,uDawn,uFlies,uSeat,uGrain,uSat; uniform vec2 uFocus,uSeatPos; uniform vec3 uAmb;
   uniform vec4 uL[16]; uniform vec3 uLc[16]; uniform int uLn;
   float h1(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float ns(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -22,12 +22,16 @@
   vec2 crisp(vec2 a){ vec2 s=floor(a+.5); vec2 w=max(fwidth(a),1e-4); return s+clamp((a-s)/w,-.5,.5); }
   // 어느 사람 자리인가 → 그 사람이 얼마나 나타났나
   float shown(float x,out float id){ id=-1.; float o=0.; float best=1e9; for(int i=0;i<uPcN;i++){ float d=abs(x-uPc[i]); if(d<best){best=d; id=float(i); o=uOrd[i];} } return clamp(uPeople-o,0.,1.); }
+  // 몇 화소 떠 있나: 왼쪽부터 물결처럼 한 번씩 뛰고, 그 사이에는 한 화소씩 숨을 쉰다. 도트답게 한 화소 단위로만 움직인다
+  float hop(float id){ float f=fract(uT*.42-id*.085); float j=f<.16?sin(f/.16*3.14159)*3.4:0.; return uHop<.01?0.:floor(max(j*uHop,step(.5,fract(uT*.95+id*.37)))+.5); }
   vec3 body(vec2 a){ // 또렷한 그림 + 사람 층(발끝부터 머리로 차오르며 나타난다)
     vec2 q=crisp(a); vec3 c=texture(uImg,q/uSize).rgb;
     if(uP.z>0.){ vec2 u=(q-uP.xy)/uP.zw; if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){ float id; float r=shown(a.x,id);
-      if(r>0.){ vec2 g=floor(a); float m=texelFetch(uMsk,ivec2(clamp(g-uP.xy,vec2(0.),uP.zw-1.)),0).r; if(m>.2){ vec3 mc=texture(uPpl,u).rgb;
+      if(r>0.){ vec2 g=floor(a); float m=texelFetch(uMsk,ivec2(clamp(g-uP.xy,vec2(0.),uP.zw-1.)),0).r; float hp=hop(id);
+      if(hp>0.){ vec2 g2=g+vec2(0.,hp); float m2=texelFetch(uMsk,ivec2(clamp(g2-uP.xy,vec2(0.),uP.zw-1.)),0).r; if(m2>=.8){ m=m2; g=g2; u=(q+vec2(0.,hp)-uP.xy)/uP.zw; } else if(m>=.8) m=.45; }
+      if(m>.2){ vec3 mc=texture(uPpl,u).rgb;
         if(m<.8) c=mix(c,mc,smoothstep(.25,.8,r));
-        else { float up=1.-clamp((a.y-uP.y)/uP.w,0.,1.); float th=up*.72+h1(g*1.7+id*3.1)*.2; float k=smoothstep(th,th+.04,r*.97); float e=k*(1.-smoothstep(.0,.2,r*.97-th))*(1.-smoothstep(.9,1.,r)); c=mix(c,mix(mc,vec3(1.,.93,.76),e*.85),k); } } } } }
+        else { float up=1.-clamp((a.y+hp-uP.y)/uP.w,0.,1.); float th=up*.72+h1(g*1.7+id*3.1)*.2; float k=smoothstep(th,th+.04,r*.97); float e=k*(1.-smoothstep(.0,.2,r*.97-th))*(1.-smoothstep(.9,1.,r)); c=mix(c,mix(mc,vec3(1.,.93,.76),e*.85),k); } } } } }
     return c; }
   vec3 soft(vec2 a,float r){ vec3 s=vec3(0.); float w=0.; float lod=log2(max(r*.55,1.)); for(int i=0;i<18;i++){ float f=float(i)+.5; float R=sqrt(f/18.)*r; float th=f*2.39996; vec2 o=vec2(cos(th),sin(th))*R; vec3 c=textureLod(uImg,(a+o)/uSize,lod).rgb; float g=1.+2.2*dot(c,vec3(.3,.5,.2)); s+=c*g; w+=g; } return s/w; }
   void main(){
@@ -54,7 +58,7 @@
     c+=(h1(fc+fract(uT)*61.)-.5)*uGrain; O=vec4(c,1.);
   }`;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('그림을 못 읽음')); i.src = src; });
-  const D = { cam: { x: 393, y: 230, w: 720 }, night: 0, people: 0, lights: [], focus: { y: 235, range: 92 }, blur: 1, mist: 0, dawn: 0, flies: 0, seat: 0, seatPos: { x: 633, y: 300 }, ambient: [.12, .17, .235], grain: .022, sat: 1.04, edge: 0, edgeColor: [.055, .094, .102] };
+  const D = { cam: { x: 393, y: 230, w: 720 }, night: 0, people: 0, lights: [], focus: { y: 235, range: 92 }, blur: 1, mist: 0, dawn: 0, flies: 0, seat: 0, seatPos: { x: 633, y: 300 }, ambient: [.12, .17, .235], grain: .022, sat: 1.04, hop: 0, edge: 0, edgeColor: [.055, .094, .102] };
   class PixelScene {
     static async create(canvas, o) {
       const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power', preserveDrawingBuffer: !!o.keep }); if (!gl) return null;
@@ -83,7 +87,7 @@
       gl.uniform2f(u('uRes'), this.c.width, this.c.height); gl.uniform2f(u('uSize'), this.size[0], this.size[1]);
       // 그림 밖이 보이지 않게 카메라를 가둔다
       const [W, H] = this.size, asp = this.c.height / this.c.width; const free = s.edge > 0; let cw = free ? Math.min(s.cam.w, W) : Math.min(s.cam.w, W, H / asp), ch = cw * asp; const cx = Math.min(W - cw / 2, Math.max(cw / 2, s.cam.x)), cy = free ? s.cam.y : Math.min(H - ch / 2, Math.max(ch / 2, s.cam.y)); this.view = { x: cx, y: cy, w: cw, h: ch };
-      gl.uniform3f(u('uCam'), cx, cy, cw); const f1 = (n, v) => gl.uniform1f(u(n), v); f1('uT', t); f1('uNight', s.night); f1('uPeople', s.people); f1('uBlur', s.blur); f1('uMist', s.mist); f1('uDawn', s.dawn); f1('uFlies', s.flies); f1('uSeat', s.seat); f1('uGrain', s.grain); f1('uSat', s.sat); f1('uEdge', s.edge); gl.uniform3fv(u('uEdgeC'), s.edgeColor);
+      gl.uniform3f(u('uCam'), cx, cy, cw); const f1 = (n, v) => gl.uniform1f(u(n), v); f1('uT', t); f1('uNight', s.night); f1('uPeople', s.people); f1('uBlur', s.blur); f1('uMist', s.mist); f1('uDawn', s.dawn); f1('uFlies', s.flies); f1('uSeat', s.seat); f1('uGrain', s.grain); f1('uSat', s.sat); f1('uEdge', s.edge); f1('uHop', s.hop); gl.uniform3fv(u('uEdgeC'), s.edgeColor);
       gl.uniform2f(u('uFocus'), s.focus.y, s.focus.range); gl.uniform2f(u('uSeatPos'), s.seatPos.x, s.seatPos.y); gl.uniform3fv(u('uAmb'), s.ambient);
       const L = [...this.peopleLights(t, s.peoplePower ?? 1, s.peopleRadius ?? 118, s.peopleColor ?? [1, .83, .58]), ...s.lights].slice(0, 16); const A = new Float32Array(64), C = new Float32Array(48); L.forEach((l, i) => { A.set([l.x, l.y, l.r, l.p], i * 4); C.set(l.c || [1, .85, .62], i * 3); }); gl.uniform4fv(u('uL[0]'), A); gl.uniform3fv(u('uLc[0]'), C); gl.uniform1i(u('uLn'), L.length);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
