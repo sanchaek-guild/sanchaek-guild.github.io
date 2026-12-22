@@ -16,19 +16,21 @@
 
   /* ── 저절로 도는 짧은 영상 ── 보일 때만 돌고, 「움직임 멈추기」를 누르면 같이 멈춘다.
      절전 모드처럼 자동 재생을 막는 기기에서는 움직이는 그림(spare)으로 바꾸고, 그것도 없으면 화면을 한 번 건드렸을 때 다시 튼다 */
-  const lives = [];
+  const lives = [], solo = matchMedia('not all and (-webkit-video-playable-inline)').matches;
   const live = (v, spare) => {
     let want = false, pic = null; v.muted = true; v.addEventListener('playing', () => v.classList.add('on'));
     const swap = () => { if (pic || !spare) return; pic = new Image(); pic.alt = ''; pic.onload = () => pic.classList.toggle('on', want && !still); pic.src = spare(); v.after(pic); };
     const go = () => {
       const on = want && !still; if (pic) { pic.classList.toggle('on', on && pic.complete); return; }
       if (!on) { if (!v.paused) v.pause(); return; }
+      if (solo) { swap(); return; }
       if (!v.getAttribute('src')) v.src = v.dataset.src;
       if (v.paused) { const p = v.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') swap(); }); }
     };
     v.addEventListener('error', swap); lives.push(go); return (on, again) => { if (on !== want || again) { want = on; go(); } };
   };
   addEventListener('pointerup', () => lives.forEach(f => f()), { passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) lives.forEach(f => f()); });
 
   /* ── 글자 창 ──
      바탕을 칠하고 「산책」 모양으로 구멍을 낸다. 확대해도 글자 가장자리가 또렷하다.
