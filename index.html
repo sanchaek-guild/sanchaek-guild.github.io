@@ -222,7 +222,7 @@ canvas{display:block}
 .wonder{padding:0 var(--m) clamp(10px,3svh,40px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 24px}
 .wonder h2{font-size:clamp(20px,1.7vw,27px);line-height:1.5;letter-spacing:-.03em;padding-top:14px}
 .wonder details{border-top:1px solid var(--line)}
-.wonder details:last-child{border-bottom:1px solid var(--line)}
+.wonder details:last-of-type{border-bottom:1px solid var(--line)}
 .wonder summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:60px;padding:14px 0;font:700 clamp(18px,1.4vw,22px)/1.4 var(--disp);letter-spacing:-.035em;cursor:pointer}
 .wonder summary::-webkit-details-marker{display:none}
 .wonder summary::before{content:"";flex:none;width:13px;height:13px;background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat;transition:background-size .3s var(--out)}
@@ -235,6 +235,9 @@ canvas{display:block}
 .wonder details:not([open])::details-content{block-size:0}
 @media (prefers-reduced-motion:no-preference){.wonder details::details-content{transition:block-size .35s var(--out),content-visibility .35s;transition-behavior:allow-discrete}}
 @media (max-aspect-ratio:4/5),(max-width:719px){.wonder{grid-template-columns:1fr}.wonder h2{padding:0}.wonder summary{align-items:flex-start;gap:13px;min-height:52px}.wonder summary::before{margin-top:.42em}.wonder details p{padding-left:26px}}
+.wonder .also{padding-top:22px;font:700 clamp(18px,1.4vw,22px)/1.4 var(--disp);letter-spacing:-.035em}
+.wonder .also a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:2px;text-underline-offset:6px}
+.wonder .also a:hover{color:#24513a}
 .join{padding-block:clamp(80px,14svh,150px) clamp(60px,10svh,110px)}
 .join .lead{margin-top:clamp(14px,2.2svh,24px);font-size:clamp(20px,2vw,32px);line-height:1.5;font-weight:600;letter-spacing:-.03em}
 .box{margin-top:clamp(28px,5svh,52px);background:#fff;border-radius:var(--r);padding:clamp(24px,3.6vw,56px);display:grid;gap:clamp(24px,3vw,40px)}
@@ -334,7 +337,7 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><b aria-hidden="true">산책</b><div class="tally" id="steps" data-src="https://steps.sanchaek.workers.dev/"></div><nav><button type="button" id="still">움직임 멈추기</button><a class="wide" href="#movie">54초 영화</a><a class="wide" href="#rule">가입 조건</a><a href="#join">밤공기에게 문의</a></nav></header>
+<header class="bar" id="bar"><b aria-hidden="true">산책</b><div class="tally" id="steps" data-src="https://steps.sanchaek.workers.dev/"></div><nav><button type="button" id="still">움직임 멈추기</button><a class="wide" href="#movie">54초 영화</a><a class="wide" href="videos/">공략 영상</a><a class="wide" href="#rule">가입 조건</a><a href="#join">밤공기에게 문의</a></nav></header>
 <main>
 <section class="film" id="film" aria-labelledby="t1">
   <div class="stage">
@@ -404,10 +407,10 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
   <div>
     <details><summary>옛바에서 문파를 찾고 있어요. 산책은 어떤 곳인가요?</summary><p>산책은 메이플스토리 월드 옛날바람(옛바)에서 활동하는 문파입니다. 편하게 게임하면서 채팅과 수다로 소통해요. 옛날바람 문파 추천 글을 보고 오신 분도, 처음 들어 보신 분도 반갑습니다.</p></details>
     <details><summary>뉴비나 직장인도 가입할 수 있나요?</summary><p>네. 뉴비, 직장인, 라이트 유저, 커플과 부부, 클바에서 넘어온 분 모두 환영합니다. 디스코드와 단톡방 참여도 강제가 아니에요. 들어오고 싶을 때 들어오시면 됩니다.</p></details>
-    <details><summary>해골왕이나 차원의 균열 공략도 볼 수 있나요?</summary><p>문파원들이 해골왕, 백호왕, 용왕용마 레이드와 차원의 균열, 흉가 솔플, 환상의 섬 사냥을 영상으로 남기고 있습니다. 유튜브 <a href="https://www.youtube.com/@%EC%98%9B%EB%82%A0%EB%B0%94%EB%9E%8C%EC%82%B0%EC%B1%85%EB%AC%B8%ED%8C%8C" target="_blank" rel="noopener">옛날바람 산책문파</a>에서 보실 수 있어요.</p></details>
+    <details><summary>해골왕이나 차원의 균열 공략도 볼 수 있나요?</summary><p>문파원들이 해골왕, 백호왕, 용왕용마 레이드와 차원의 균열, 흉가 솔플, 환상의 섬 사냥을 영상으로 남기고 있습니다. <a href="videos/">공략 영상 모음</a>에서 요령과 함께 보실 수 있어요.</p></details>
     <details><summary>옛날바람 문파 가입은 어떻게 하나요?</summary><p>밤공기에게 디스코드 DM을 보내 주시면 빠르게 답장해 드려요. 무슨 말을 해야 할지 모르겠다면 바로 아래에 있는 첫인사를 그대로 붙여 넣으셔도 좋습니다.</p></details>
     <details><summary>옛바가 뭔가요?</summary><p>옛날바람을 줄여 부르는 말입니다. 메이플스토리 월드(메이플월드, 메월)에서 즐기는 바람의나라 월드이고, 산책은 이곳의 문파입니다. 다른 게임으로 치면 길드예요.</p></details>
-  </div>
+  <p class="also"><a href="videos/">옛날바람 공략 영상 51개 보러 가기</a></p></div>
 </section>
 
 <section class="join" id="join" aria-labelledby="t6">
