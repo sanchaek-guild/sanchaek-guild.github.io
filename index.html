@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-inaD9Q2VGsSqpiltXzxJA1Gs7WAozY/Ku2vbYxvf7Is='; style-src 'self' 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src https://steps.sanchaek.workers.dev; base-uri 'none'; form-action 'none'">
 <title>옛날바람(옛바) 산책 문파 홈페이지</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -17,8 +18,7 @@
 <meta name="theme-color" content="#f4f6f2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://steps.sanchaek.workers.dev" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="m/fonts-1.css">
 <script>try{document.documentElement.classList.toggle('calm',matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('motion')!=='on')}catch(e){}</script>
 <style>
 :root{
@@ -428,10 +428,10 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
 </main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" integrity="sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D" crossorigin="anonymous" defer></script>
+<script src="scene/lenis-1.3.32.min.js" defer></script>
 <script src="scene/gate-data.js" defer></script>
 <script src="scene/more-data.js" defer></script>
 <script src="scene/pixel-scene.js?v=2" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

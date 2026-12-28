@@ -81,7 +81,7 @@
   const steps = $('#steps'), many = n => n.toLocaleString('ko-KR');
   (async () => {
     if (document.prerendering) await new Promise(r => document.addEventListener('prerenderingchange', r, { once: true }));
-    let d; for (let i = 0; i < 2 && !d; i++) try { if (i) await new Promise(r => setTimeout(r, 1500)); const r = await fetch(steps.dataset.src, { method: 'POST', credentials: 'omit' }); if (r.ok) d = await r.json(); } catch { }   // 한 번 실패하면 잠시 뒤 한 번만 더
+    let d; for (let i = 0; i < 2 && !d; i++) try { if (i) await new Promise(r => setTimeout(r, 1500)); const r = await fetch(steps.dataset.src, { method: window.self === window.top ? 'POST' : 'GET', credentials: 'omit' }); if (r.ok) d = await r.json(); } catch { }   // 한 번 실패하면 잠시 뒤 한 번만 더
     if (!(d?.total > 0) || !Array.isArray(d.days)) return;
     const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, day = s => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
     const box = el('div', 'walk'), num = el('strong', '', many(d.total)), way = el('span', 'way'), a = el('small'), b = el('small'), top = Math.max(1, ...d.days.map(x => x[1])), best = d.days.reduce((m, x) => x[1] > m[1] ? x : m);
