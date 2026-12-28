@@ -86,8 +86,8 @@
     const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, day = s => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
     const box = el('div', 'walk'), num = el('strong', '', many(d.total)), way = el('span', 'way'), a = el('small'), b = el('small'), top = Math.max(1, ...d.days.map(x => x[1])), best = d.days.reduce((m, x) => x[1] > m[1] ? x : m);
     const say = (name, n) => { b.replaceChildren(`${name} `, el('i', '', many(n))); }, today = () => say('오늘', d.today);
-    a.append(el('u', '', '지금까지 '), '다녀간 발걸음'); num.ariaHidden = a.ariaHidden = b.ariaHidden = 'true'; today();
-    way.setAttribute('role', 'img'); way.setAttribute('aria-label', `지금까지 ${many(d.total)}번 다녀갔고 오늘은 ${many(d.today)}번입니다. 최근 ${d.days.length}일 가운데 가장 많은 날은 ${day(best[0])} ${many(best[1])}번입니다.`);
+    a.append(el('u', '', '지금까지 '), '쌓인 발걸음'); num.ariaHidden = a.ariaHidden = b.ariaHidden = 'true'; today();
+    way.setAttribute('role', 'img'); way.setAttribute('aria-label', `지금까지 쌓인 발걸음은 ${many(d.total)}이고 오늘은 ${many(d.today)}번 다녀갔습니다. 최근 ${d.days.length}일 가운데 가장 많은 날은 ${day(best[0])} ${many(best[1])}번입니다.`);
     for (let i = 0; i < 14; i++) { const x = d.days[i - 14 + d.days.length], e = el('i', !x ? 'no' : i === 13 ? 'now' : ''); e.style.setProperty('--i', i); e.style.setProperty('--h', x && x[1] ? Math.max(.1, x[1] / top) : 0); if (x) e.onpointerenter = () => i === 13 ? today() : say(day(x[0]), x[1]); way.append(e); }
     way.onpointerleave = today; box.append(num, way, a, b); steps.append(box);
     await Promise.race([document.fonts.load('800 40px "Wanted Sans Variable"', many(d.total)), new Promise(r => setTimeout(r, 1200))]).catch(() => { });
