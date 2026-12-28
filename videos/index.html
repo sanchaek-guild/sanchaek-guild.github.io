@@ -5,7 +5,7 @@
 <title>옛날바람(옛바) 공략 영상 모음: 해골왕, 차원의 균열, 흉가</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="산책 문파원들이 직접 깨며 찍은 옛날바람 공략 영상과 요령입니다. 해골왕, 백호왕, 용왕용마, 차원의 균열, 흉가, 환상의 섬, 흉노까지.">
+<meta name="description" content="산책 문파원들이 찍은 옛날바람(옛바) 레이드 공략과 사냥터 영상입니다. 해골왕, 백호왕, 용왕용마, 차원의 균열, 흉가, 환상의 섬, 흉노까지.">
 <link rel="canonical" href="https://sanchaek-guild.github.io/videos/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="산책 문파"><meta property="og:url" content="https://sanchaek-guild.github.io/videos/">
 <meta property="og:title" content="옛날바람(옛바) 공략 영상 모음"><meta property="og:description" content="어디에서 막히셨나요? 산책 문파원들이 직접 깨며 찍은 영상 51개와 요령을 모았습니다.">
@@ -68,6 +68,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .spot>header{position:sticky;top:76px;align-self:start;padding-top:18px}
 .spot h2{font-size:clamp(32px,3.2vw,54px)}
 .spot>header p{margin-top:8px;font-weight:600;font-size:16px;color:var(--soft)}
+.spot>header .about{margin-top:18px;max-width:19em;font-weight:500;font-size:16.5px;line-height:1.65;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
 .spot>div{padding-top:24px;min-width:0}
 .duo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px clamp(24px,2.6vw,44px);align-items:start}
 .seat{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--night)}
@@ -106,6 +107,14 @@ figcaption small,.more small{color:var(--soft);font-size:15px;font-weight:500}
 .spot details[open]>summary::before{background-size:100% 2px,2px 0}
 .spot summary:hover{color:#24513a}
 .spot details .more{margin-top:10px}
+
+/* 말풀이 */
+.words h2{font-size:clamp(26px,2.3vw,38px);line-height:1.25}
+.words dl{padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,2.6vw,44px)}
+.words dl div{padding:16px 0 18px;border-top:1px solid var(--line)}
+.words dl div:nth-child(-n+2){border-top:0;padding-top:0}
+.words dt{font:700 18px/1.45 var(--disp);letter-spacing:-.035em}
+.words dd{margin-top:3px;font-size:16.5px;line-height:1.6;letter-spacing:-.015em;font-weight:500;color:var(--soft);text-wrap:pretty}
 
 /* 마지막: 같이 가요 */
 .join{margin-top:clamp(110px,20svh,230px);padding:0 var(--m) clamp(70px,12svh,130px)}
@@ -146,8 +155,9 @@ dialog :focus-visible{outline-color:#9ed3b0}
 }
 @media (max-aspect-ratio:4/5),(max-width:719px){
   .spot{grid-template-columns:1fr;gap:0}
-  .spot>header{position:static;display:flex;align-items:baseline;gap:12px;padding-top:16px}
+  .spot>header{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-top:16px}
   .spot>header p{margin:0}
+  .spot>header .about{flex-basis:100%;max-width:36em;margin-top:8px}
   .spot>div{padding-top:16px}
 }
 @media (max-width:719px){
@@ -156,6 +166,8 @@ dialog :focus-visible{outline-color:#9ed3b0}
   .pick li:nth-child(5){border-top:1px solid var(--line)}
   .pick a{min-height:56px;font-size:clamp(23px,6.2vw,30px)}
   .more{grid-template-columns:1fr;gap:16px}
+  .words dl{grid-template-columns:1fr}
+  .words dl div:nth-child(2){border-top:1px solid var(--line);padding-top:16px}
   .more a{display:grid;grid-template-columns:minmax(116px,38%) minmax(0,1fr);gap:14px;align-items:center}
   .say{margin:0}
   .more b{font-size:16px}
@@ -186,7 +198,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
 <main>
 <section class="top" aria-labelledby="t1">
   <h1 id="t1">어디에서 <span class="nb">막히셨나요?</span></h1>
-  <p>산책 문파원들이 직접 깨며 찍은 옛날바람 공략과 사냥 영상 51개입니다. <span class="nb">막힌 곳을 고르면</span> 요령부터 보여 드려요.</p>
+  <p>산책 문파원들이 직접 깨며 찍은 옛날바람(옛바) 공략과 사냥 영상 51개입니다. <span class="nb">막힌 곳을 고르면</span> 요령부터 보여 드려요.</p>
   <div class="pick" id="pick">
     <ul>
       <li><a href="#skull" class=on><span>해골왕</span><small>영상 14개</small></a></li>
@@ -211,7 +223,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="skull" aria-labelledby="h-skull">
-  <header><h2 id="h-skull">해골왕</h2><p>영상 14개</p></header>
+  <header><h2 id="h-skull">해골왕</h2><p>영상 14개</p><p class="about">옛바 해골왕 레이드 공략입니다. 패턴을 피하는 법부터 일대일, 격도술, 주술사 네 명이 가는 방법까지 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=PeeUIUjkVmk" data-v="PeeUIUjkVmk" data-t="해골왕, 일대일 진선 초보 도사, 안전하고 쉽게 깨는 법" aria-label="해골왕, 일대일 진선 초보 도사, 안전하고 쉽게 깨는 법 영상 재생"><span class="cut" style="--z:2.594;--x:0.2245;--y:0.2252"><img src="https://i.ytimg.com/vi_webp/PeeUIUjkVmk/maxres3.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>일대일 진선 초보 도사, 안전하고 쉽게 깨는 법</b><small>22분, 2026년 11월</small></figcaption></figure>
@@ -237,7 +249,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="tiger" aria-labelledby="h-tiger">
-  <header><h2 id="h-tiger">백호왕</h2><p>영상 7개</p></header>
+  <header><h2 id="h-tiger">백호왕</h2><p>영상 7개</p><p class="about">백호왕과 진백호왕 레이드 공략입니다. 첫 클리어, 력 없이 안전하게 잡는 법, 경험치 몰아주는 방법을 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=BN7fZAxS0js" data-v="BN7fZAxS0js" data-t="백호왕, 첫 클리어, 쉽고 안전하게 깨는 방법" aria-label="백호왕, 첫 클리어, 쉽고 안전하게 깨는 방법 영상 재생"><span class="cut" style="--z:2.481;--x:0.2121;--y:0.2297"><img src="https://i.ytimg.com/vi_webp/BN7fZAxS0js/maxresdefault.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>첫 클리어, 쉽고 안전하게 깨는 방법</b><small>4분 54초, 2026년 9월</small></figcaption></figure>
@@ -256,7 +268,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="dragon" aria-labelledby="h-dragon">
-  <header><h2 id="h-dragon">용왕용마</h2><p>영상 4개</p></header>
+  <header><h2 id="h-dragon">용왕용마</h2><p>영상 4개</p><p class="about">용왕용마 레이드 공략입니다. 떼팟과 7인 파티, 격도술로 잡는 모습을 도사와 격수 시점으로 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=FMjokwFs7DQ" data-v="FMjokwFs7DQ" data-t="용왕용마, 떼팟 첫 클리어" aria-label="용왕용마, 떼팟 첫 클리어 영상 재생"><span class="cut" style="--z:2.481;--x:0.2121;--y:0.2297"><img src="https://i.ytimg.com/vi_webp/FMjokwFs7DQ/maxresdefault.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>떼팟 첫 클리어</b><small>13분, 2026년 9월</small></figcaption></figure>
@@ -270,7 +282,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="tour" aria-labelledby="h-tour">
-  <header><h2 id="h-tour">한 번에 다 돌기</h2><p>영상 2개</p></header>
+  <header><h2 id="h-tour">한 번에 다 돌기</h2><p>영상 2개</p><p class="about">경쿠 하나로 보스 레이드와 흉노족 사냥을 이어서 도는 영상입니다. 경험치가 얼마나 나오는지 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=FRvtRybjfX0" data-v="FRvtRybjfX0" data-t="한 번에 다 돌기, 경쿠 하나로 해골왕, 백호왕, 용마까지 400억" aria-label="한 번에 다 돌기, 경쿠 하나로 해골왕, 백호왕, 용마까지 400억 영상 재생"><span class="cut" style="--z:2.481;--x:0.2121;--y:0.2297"><img src="https://i.ytimg.com/vi_webp/FRvtRybjfX0/maxresdefault.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>경쿠 하나로 해골왕, 백호왕, 용마까지 400억</b><small>34분, 2026년 12월</small></figcaption></figure>
@@ -282,7 +294,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="rift" aria-labelledby="h-rift">
-  <header><h2 id="h-rift">차원의 균열</h2><p>영상 8개</p></header>
+  <header><h2 id="h-rift">차원의 균열</h2><p>영상 8개</p><p class="about">옛바 차원의 균열 공략입니다. 현자 51단과 52단, 현인 균열, 태성과 진선이 함께 도는 38단부터 43단까지 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=WJisfyAL1LQ" data-v="WJisfyAL1LQ" data-t="차원의 균열, 현자 52단계 4방 빌드, 쉽게 도는 법 287마리" aria-label="차원의 균열, 현자 52단계 4방 빌드, 쉽게 도는 법 287마리 영상 재생"><span class="cut" style="--z:2.02;--x:0.1581;--y:0.1602"><img src="https://i.ytimg.com/vi_webp/WJisfyAL1LQ/maxres3.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>현자 52단계 4방 빌드, 쉽게 도는 법 287마리</b><small>21분, 2026년 12월</small></figcaption></figure>
@@ -302,7 +314,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="ruin" aria-labelledby="h-ruin">
-  <header><h2 id="h-ruin">흉가</h2><p>영상 4개</p></header>
+  <header><h2 id="h-ruin">흉가</h2><p>영상 4개</p><p class="about">흉가 사냥터를 혼자 도는 솔플 영상입니다. 전사 검객, 도적, 도사, 주술사가 어떻게 도는지 직업별로 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=7T7WtKJvrCk" data-v="7T7WtKJvrCk" data-t="흉가, 16만 검객 솔플, 오성질풍각 금강퇴" aria-label="흉가, 16만 검객 솔플, 오성질풍각 금강퇴 영상 재생"><span class="cut" style="--z:1.863;--x:0.1165;--y:0.1395"><img src="https://i.ytimg.com/vi_webp/7T7WtKJvrCk/maxresdefault.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>16만 검객 솔플, 오성질풍각 금강퇴</b><small>3분 3초, 2026년 12월</small></figcaption></figure>
@@ -316,7 +328,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="isle" aria-labelledby="h-isle">
-  <header><h2 id="h-isle">환상의 섬, 난파선</h2><p>영상 2개</p></header>
+  <header><h2 id="h-isle">환상의 섬, 난파선</h2><p>영상 2개</p><p class="about">환상의 섬 사냥터 영상입니다. 난파선 일대일과 현자 제단 솔플로 30분에 경험치를 얼마나 얻는지 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=DUb8uRd2a2c" data-v="DUb8uRd2a2c" data-t="환상의 섬, 난파선, 난파선 4차 격도 일대일, 경험치 246억" aria-label="환상의 섬, 난파선, 난파선 4차 격도 일대일, 경험치 246억 영상 재생"><span class="cut" style="--z:2.481;--x:0.2121;--y:0.2297"><img src="https://i.ytimg.com/vi_webp/DUb8uRd2a2c/maxresdefault.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>난파선 4차 격도 일대일, 경험치 246억</b><small>30분, 2026년 11월</small></figcaption></figure>
@@ -328,7 +340,7 @@ dialog :focus-visible{outline-color:#9ed3b0}
   </div>
 </section>
 <section class="spot" id="steppe" aria-labelledby="h-steppe">
-  <header><h2 id="h-steppe">흉노, 900층</h2><p>영상 10개</p></header>
+  <header><h2 id="h-steppe">흉노, 900층</h2><p>영상 10개</p><p class="about">흉노족과 900층 사냥터 영상입니다. 격도술, 일대일, 격도도술로 30분에 경험치를 얼마나 얻는지 볼 수 있어요.</p></header>
   <div>
     <div class="duo">
       <figure><div class="seat"><a href="https://www.youtube.com/watch?v=3JtYrwu3LNQ" data-v="3JtYrwu3LNQ" data-t="흉노, 900층, 흉노족 격도술, 179태성 140대 진선 120대 현자 232억" aria-label="흉노, 900층, 흉노족 격도술, 179태성 140대 진선 120대 현자 232억 영상 재생"><span class="cut" style="--z:2.481;--x:0.2121;--y:0.2297"><img src="https://i.ytimg.com/vi_webp/3JtYrwu3LNQ/maxres1.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"></span><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8L17.4 10z"/></svg></i></a></div><figcaption><b>흉노족 격도술, 179태성 140대 진선 120대 현자 232억</b><small>30분, 2026년 9월</small></figcaption></figure>
@@ -349,10 +361,14 @@ dialog :focus-visible{outline-color:#9ed3b0}
     </ul></details>
   </div>
 </section>
+<section class="spot words" id="words" aria-labelledby="h-words">
+  <header><h2 id="h-words">처음 보는 말이 <span class="nb">많다면</span></h2></header>
+  <dl><div><dt>격도술</dt><dd>격수, 도사, 주술사 셋이 함께 가는 파티입니다.</dd></div><div><dt>격도도술</dt><dd>격도술에 도사가 한 명 더 붙은 4인 파티입니다.</dd></div><div><dt>격수</dt><dd>앞에서 몬스터를 때리는 역할입니다. 영상에는 태성, 귀검, 검성이 나와요.</dd></div><div><dt>일대일</dt><dd>격수 한 명과 도사 한 명, 둘이서 가는 사냥입니다.</dd></div><div><dt>솔플</dt><dd>파티 없이 혼자 하는 사냥입니다.</dd></div><div><dt>떼팟</dt><dd>여러 명이 모여서 가는 큰 파티입니다.</dd></div><div><dt>경쿠, 노쿠</dt><dd>경험치 쿠폰을 쓰면 경쿠, 쓰지 않으면 노쿠라고 합니다.</dd></div><div><dt>검객, 검성</dt><dd>전사의 승급 이름입니다.</dd></div><div><dt>진선</dt><dd>도사의 승급 이름입니다.</dd></div><div><dt>현인, 현자</dt><dd>주술사의 승급 이름입니다.</dd></div></dl>
+</section>
 <section class="join" id="join" aria-labelledby="t9">
   <h2 id="t9">그래도 막히면 <span class="nb">같이 가요</span></h2>
   <div class="duet">
-    <div><p>산책은 뉴비도 직장인도 환영하는 <span class="nb">옛날바람 문파입니다.</span> <span class="nb">연락 주시거나 DM 주시면</span> <span class="nb">빠르게 답장해 드려요.</span></p>
+    <div><p>산책은 메이플월드 옛날바람에서 뉴비도 직장인도 환영하는 <span class="nb">문파입니다.</span> <span class="nb">연락 주시거나 DM 주시면</span> <span class="nb">빠르게 답장해 드려요.</span></p>
       <div class="two"><a class="go" href="https://discord.com/users/1396507701521154159" target="_blank" rel="noopener">밤공기에게 DM 보내기</a><a class="go line" href="../">산책 문파 홈페이지 보기</a></div></div>
     <img src="../img/dolls.webp" width="2400" height="1350" alt="산책 문파원들을 본떠 만든 인형 스물일곱 개가 나무 집 안에 모여 찍은 단체 사진" loading="lazy" decoding="async">
   </div>
