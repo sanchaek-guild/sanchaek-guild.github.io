@@ -16,6 +16,7 @@
 <script id="discord:component-embed" type="application/json">{"component":{"type":17,"components":[{"type":12,"items":[{"media":{"url":"https://sanchaek-guild.github.io/m/card-1.gif"},"description":"펠트 인형 영화의 장면. 나무칼을 든 뉴비가 다람쥐와 마주칩니다"}]},{"type":10,"content":"# 옆자리, 비워 뒀어요\n옛날바람에서 수다 떨며 산책하듯 게임하는 문파, **산책**입니다"},{"type":14},{"type":10,"content":"**환영해요** 뉴비, 클바에서 넘어온 분, 직장인, 친구, 커플, 부부, 라이트 유저, 바카오톡 유저, 수다쟁이\n**안 해도 돼요** 디스코드와 단톡방 참여\n**이건 안 돼요** 비매너, 무례함, 심한 컨셉, 정치 이야기"},{"type":14},{"type":10,"content":"**문의** 밤공기에게 연락이나 DM 주세요. 빠르게 답장해 드려요."},{"type":1,"components":[{"type":2,"style":5,"url":"https://sanchaek-guild.github.io/#movie","label":"54초 영화 보기"},{"type":2,"style":5,"url":"https://sanchaek-guild.github.io/#rule","label":"가입 조건 보기"},{"type":2,"style":5,"label":"밤공기에게 DM","url":"https://discord.com/users/1396507701521154159"}]}]}}</script>
 <meta name="theme-color" content="#f4f6f2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://steps.sanchaek.workers.dev" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>try{document.documentElement.classList.toggle('calm',matchMedia('(prefers-reduced-motion: reduce)').matches&&localStorage.getItem('motion')!=='on')}catch(e){}</script>
@@ -49,6 +50,31 @@ canvas{display:block}
 .bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;text-underline-offset:5px}
 .bar a:hover,.bar button:hover{text-decoration:underline}
 @media (max-width:719px){.bar .wide{display:none}}
+/* 다녀간 발걸음. 첫 화면에서만 보이고 아래로 넘기면 「산책」 이름표에 자리를 내준다 */
+.bar b{position:absolute}
+.bar nav{flex:none}
+.bar .tally{flex:1 1 0;min-width:0;align-self:stretch;container-type:inline-size;position:relative;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.bar .tally.on{opacity:1;visibility:visible}
+.walk{position:absolute;left:0;top:50%;translate:0 -50%;display:grid;grid-template-columns:auto auto;gap:5px 14px;align-items:end;white-space:nowrap}
+.walk strong{font:800 24px/.8 var(--disp);letter-spacing:-.045em;color:var(--ink)}
+.walk strong.run{font-variant-numeric:tabular-nums}
+.walk small{font:600 12px/1.15 var(--body);letter-spacing:-.02em;color:var(--soft)}
+.walk small u{text-decoration:none}
+.walk small:last-child{text-align:right}
+.walk small i{font-style:normal;color:var(--ink);font-weight:700}
+.way{display:flex;height:22px;justify-self:end;pointer-events:auto}
+.way i{display:flex;align-items:flex-end;width:5px}
+.way i::after{content:"";width:3px;height:max(2px,calc(var(--h)*100%*var(--up,1)));border-radius:1.5px 1.5px 0 0;background:var(--faint);transition:height .8s var(--out) calc(var(--i)*32ms),background .2s}
+.way i:last-child{width:3px}
+.way i.no::after{opacity:.55}
+.way i.now::after{background:var(--ink)}
+.way:hover i.now::after{background:var(--faint)}
+.way i:hover::after,.way:hover i.at::after{background:var(--ink)}
+.tally:not(.up) .way{--up:0}
+@container (max-width:135px){.way i:nth-child(-n+7){display:none}}
+@container (max-width:104px){.walk{grid-template-columns:auto}.way,.walk small:last-child{display:none}}
+@container (max-width:300px){.walk{gap:4px 9px}.walk small u{display:none}}
+@media (min-width:1100px) and (min-height:730px) and (min-aspect-ratio:4/5){.walk{gap:8px 18px;top:calc(50% + 7px)}.walk strong{font-size:44px}.walk small{font-size:14px}.way{height:37px}.way i{width:8px}.way i::after{width:6px;border-radius:2px 2px 0 0}.way i:last-child{width:6px}}
 
 /* 단추 */
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:14px;background:var(--ink);color:#fff;font:700 18px/1 var(--body);letter-spacing:-.01em;text-decoration:none;transition:background .25s,transform .25s var(--out)}
@@ -292,7 +318,7 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
 </style>
 </head>
 <body>
-<header class="bar" id="bar"><b aria-hidden="true">산책</b><nav><button type="button" id="still">움직임 멈추기</button><a class="wide" href="#movie">54초 영화</a><a class="wide" href="#rule">가입 조건</a><a href="#join">밤공기에게 문의</a></nav></header>
+<header class="bar" id="bar"><b aria-hidden="true">산책</b><div class="tally" id="steps" data-src="https://steps.sanchaek.workers.dev/"></div><nav><button type="button" id="still">움직임 멈추기</button><a class="wide" href="#movie">54초 영화</a><a class="wide" href="#rule">가입 조건</a><a href="#join">밤공기에게 문의</a></nav></header>
 <main>
 <section class="film" id="film" aria-labelledby="t1">
   <div class="stage">
@@ -367,7 +393,7 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
 <section class="end" aria-labelledby="t7">
   <header><h2 id="t7">열 번째 자리는<br>비워 뒀어요</h2><div class="ask"><p>밤공기에게 DM 주시면 <span class="nb">빠르게 답장해 드려요</span></p><a class="go" data-dm href="https://discord.com/users/1396507701521154159" target="_blank" rel="noopener">밤공기에게 DM 보내기</a></div></header>
   <div class="last" id="last"><canvas role="img" aria-label="아침이 된 성문 앞, 글자 산책 안에 문원 아홉 명과 빈자리 하나가 보입니다"></canvas><canvas aria-hidden="true"></canvas></div>
-  <footer><span>게임 화면 출처: 넥슨 바람의나라, 메이플스토리 월드 ‘옛날바람’</span><span>인형 영화와 음악은 AI로 만들었습니다</span></footer>
+  <footer><span>게임 화면 출처: 넥슨 바람의나라, 메이플스토리 월드 ‘옛날바람’</span><span>인형 영화와 음악은 AI로 만들었습니다</span><span>발걸음은 한 기기에 하루 한 번만 세고, 접속 주소는 저장하지 않습니다</span></footer>
 </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -376,6 +402,6 @@ footer{padding:clamp(18px,3svh,30px) var(--m) 34px;display:flex;flex-wrap:wrap;g
 <script src="scene/gate-data.js" defer></script>
 <script src="scene/more-data.js" defer></script>
 <script src="scene/pixel-scene.js?v=2" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>

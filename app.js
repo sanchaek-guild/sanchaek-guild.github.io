@@ -76,6 +76,27 @@
     };
   })();
 
+  /* ── 다녀간 발걸음 ── 열 때마다 0부터 올라간다. 막대는 최근 14일이고 맨 오른쪽이 오늘이다.
+     받아 오지 못하면 아무것도 보여 주지 않는다. 같은 기기는 서버에서 하루에 한 번만 센다 */
+  const steps = $('#steps'), many = n => n.toLocaleString('ko-KR');
+  (async () => {
+    if (document.prerendering) await new Promise(r => document.addEventListener('prerenderingchange', r, { once: true }));
+    let d; for (let i = 0; i < 2 && !d; i++) try { if (i) await new Promise(r => setTimeout(r, 1500)); const r = await fetch(steps.dataset.src, { method: 'POST', credentials: 'omit' }); if (r.ok) d = await r.json(); } catch { }   // 한 번 실패하면 잠시 뒤 한 번만 더
+    if (!(d?.total > 0) || !Array.isArray(d.days)) return;
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, day = s => `${+s.slice(5, 7)}월 ${+s.slice(8)}일`;
+    const box = el('div', 'walk'), num = el('strong', '', many(d.total)), way = el('span', 'way'), a = el('small'), b = el('small'), top = Math.max(1, ...d.days.map(x => x[1])), best = d.days.reduce((m, x) => x[1] > m[1] ? x : m);
+    const say = (name, n) => { b.replaceChildren(`${name} `, el('i', '', many(n))); }, today = () => say('오늘', d.today);
+    a.append(el('u', '', '지금까지 '), '다녀간 발걸음'); num.ariaHidden = a.ariaHidden = b.ariaHidden = 'true'; today();
+    way.setAttribute('role', 'img'); way.setAttribute('aria-label', `지금까지 ${many(d.total)}번 다녀갔고 오늘은 ${many(d.today)}번입니다. 최근 ${d.days.length}일 가운데 가장 많은 날은 ${day(best[0])} ${many(best[1])}번입니다.`);
+    for (let i = 0; i < 14; i++) { const x = d.days[i - 14 + d.days.length], e = el('i', !x ? 'no' : i === 13 ? 'now' : ''); e.style.setProperty('--i', i); e.style.setProperty('--h', x && x[1] ? Math.max(.1, x[1] / top) : 0); if (x) e.onpointerenter = () => i === 13 ? today() : say(day(x[0]), x[1]); way.append(e); }
+    way.onpointerleave = today; box.append(num, way, a, b); steps.append(box);
+    await Promise.race([document.fonts.load('800 40px "Wanted Sans Variable"', many(d.total)), new Promise(r => setTimeout(r, 1200))]).catch(() => { });
+    num.className = 'run'; num.style.minWidth = Math.ceil(num.getBoundingClientRect().width) + 'px'; const done = () => { num.textContent = many(d.total); num.className = ''; };
+    if (calm || still || scrollY > innerHeight * .2) { done(); steps.classList.add('on', 'up'); return; }
+    num.textContent = '0'; steps.classList.add('on'); const t0 = performance.now() + 250, long = 700 + 500 * Math.min(2, Math.log10(d.total + 1) / 1.5);
+    requestAnimationFrame(function up(now) { const t = clamp((now - t0) / long); if (t > 0) steps.classList.add('up'); if (t < 1 && !still) { num.textContent = many(Math.round(d.total * (1 - Math.pow(1 - t, 3)))); requestAnimationFrame(up); } else done(); });
+  })();
+
   /* ── 1막: 밤길 ── */
   async function film() {
     const sec = $('#film'), near = watch(sec), cv = $('#night'), cut = $('#cut'), view = $('#view'), cue = $('#cue'), bar = $('#bar'), caps = $$('.cap').map(e => ({ e, a: +e.dataset.a, b: +e.dataset.b }));
@@ -93,7 +114,7 @@
       const [time, dt] = tick(now), goal = calm ? 0 : prog(sec), T = tall(), k = VW() * 1e4 + innerHeight, moved = k !== size; if (moved) { size = k; layout(); }
       P += (goal - P) * (1 - Math.exp(-dt * 10)); if (Math.abs(goal - P) < 1e-4) P = goal;
       const zoom = seg(P, .02, .165); const z = io(zoom) * .35 + zoom * .65; if (zoom !== zoomWas || moved) { letters(cut, g, z); zoomWas = zoom; } tease.move(z, g, VW(), innerHeight, near()); cue.style.opacity = 1 - seg(P, .001, .016); cut.style.visibility = zoom >= 1 ? 'hidden' : '';
-      hello.style.opacity = 1 - seg(P, .005, .035); hello.style.visibility = P > .036 ? 'hidden' : ''; view.style.setProperty('--shade', seg(P, .17, .22));
+      hello.style.opacity = 1 - seg(P, .005, .035); hello.style.visibility = P > .036 ? 'hidden' : ''; const gone = calm ? seg(scrollY, 10, 70) : seg(P, .005, .035); steps.style.opacity = gone ? 1 - gone : ''; steps.style.visibility = gone >= 1 ? 'hidden' : ''; view.style.setProperty('--shade', seg(P, .17, .22));
       const inset = seg(P, .165, .205), end = io(seg(P, .957, 1)), gap = (T ? 8 : 14) * out(inset); view.style.clipPath = inset ? `inset(${gap + end * innerHeight * .1}px ${gap + end * VW() * (T ? .07 : .11)}px ${gap}px round ${(T ? 20 : 26) * inset}px)` : '';
       const intro = calm ? 9 : clamp((now - t0 - 450) / 300, 0, 9), n = P < .2 ? intro * (1 - seg(P, .13, .195)) : seg(P, .355, .385) + 8 * seg(P, .47, .635), cam = track(keys, P);
       if (s && near()) { s.set({ cam: { x: cam[0], y: cam[1], w: cam[2] }, edge: T ? 90 : 0, night: 1, people: n, peoplePower: glow(n), peopleRadius: 112 + n * 7, focus: { y: 235, range: 92 }, hop: calm ? 0 : 1, mist: mix(.75, .3, clamp(n / 9)), flies: mix(1.5, .9, seg(P, .1, .2)), seat: seg(P, .81, .86), lights: [{ x: 368, y: 70, r: 150, p: .34 * (1 - clamp(n / 9) * .4), c: [1, .8, .55] }] }); s.render(time + 3); }
