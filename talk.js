@@ -20,12 +20,14 @@
   /* 사람인지 확인(Cloudflare Turnstile)은 글을 쓰기 시작할 때만 불러온다 */
   let guard; const wake = () => guard ??= !SITE ? Promise.resolve(null) : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = () => ok(window.turnstile); s.onerror = () => { guard = null; no(); }; document.head.append(s); });
   const token = async () => { const T = await wake(); if (!T) return ''; const box = $('.n-guard'); box.replaceChildren(el('div')); return new Promise((ok, no) => { const id = T.render(box.firstChild, { sitekey: SITE, appearance: 'interaction-only', language: 'ko', callback: t => { ok(t); setTimeout(() => { T.remove(id); box.replaceChildren(); }, 0); }, 'error-callback': () => { no(); return true; } }); }); };
-  form.addEventListener('focusin', () => { wake().catch(() => { }); }, { once: true });
+  /* 확인은 몇 초 걸리므로 적는 동안 미리 끝내 둔다. 확인표는 한 번만 쓸 수 있고 5분이면 낡는다 */
+  let got = null; const ready = () => { if (got && Date.now() - got.at < 24e4) return got.t; const g = got = { at: Date.now(), t: token() }; g.t.catch(() => { if (got === g) got = null; }); return g.t; };
+  form.addEventListener('focusin', () => { ready().catch(() => { }); });
   const count = () => { const n = size(say.value); left.textContent = `${n}/60`; }; say.addEventListener('input', () => { count(); msg.textContent = ''; }); who.addEventListener('input', () => { msg.textContent = ''; }); count(); try { who.value = localStorage.getItem('notes-who') || ''; } catch { }
   form.addEventListener('submit', async e => {
     e.preventDefault(); const body = say.value.trim(), name = who.value.trim(); if (!body || !name) { msg.textContent = WHY.empty; (body ? who : say).focus(); return; } if (size(body) > 60 || size(name) > 12) { msg.textContent = WHY.long; return; }
-    send.disabled = true; msg.textContent = ''; try {
-      const t = await token().catch(() => null); if (t === null) throw 'human'; const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, body, token: t }) }).catch(() => null), d = await r?.json().catch(() => null); if (!r?.ok) throw d?.error || 'down';
+    send.disabled = true; msg.textContent = '보내는 중이에요.'; try {
+      const t = await ready().catch(() => null); got = null; if (t === null) throw 'human'; const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, body, token: t }) }).catch(() => null), d = await r?.json().catch(() => null); if (!r?.ok) throw d?.error || 'down';
       const m = mine(); m[d.note.id] = d.key; keep(m); try { localStorage.setItem('notes-who', name); } catch { } sec.classList.add('in'); list.prepend(line(d.note, 0, d.held)); blank(); say.value = ''; count(); msg.textContent = d.held ? '고맙습니다. 잠깐 살펴본 뒤 모두에게 보여 드릴게요.' : '고맙습니다. 한마디를 잘 받았어요.'; const box = list.firstChild.getBoundingClientRect(); if (box.top < 70 || box.bottom > innerHeight) list.firstChild.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (w) { msg.textContent = WHY[w] || DOWN; } send.disabled = false;
   });
